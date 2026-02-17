@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kunlik Kassa Nazorati — Fevral 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f0f4f8;color:#1a2332;font-family:Arial,sans-serif;min-height:100vh;padding-bottom:50px}
+input[type=number],input[type=text]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+::-webkit-scrollbar{height:5px;width:5px}
+::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:3px}
+.header{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;box-shadow:0 3px 10px rgba(30,58,138,.4)}
+.header-sub{color:#bfdbfe;font-size:10px;letter-spacing:3px;margin-bottom:3px;font-weight:700}
+.header-title{color:#fff;font-size:20px;font-weight:800}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.saved{background:#dcfce7;color:#15803d;padding:5px 14px;border-radius:20px;font-size:12px;border:1px solid #86efac;font-weight:700;display:none}
+.btn-clear{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:7px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700}
+.btn-clear:hover{background:#fecaca}
+.day-bar{background:#fff;border-bottom:2px solid #e2e8f0;padding:10px 20px;overflow-x:auto;box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.day-bar-lbl{font-size:10px;color:#64748b;font-weight:700;letter-spacing:2px;margin-bottom:7px}
+.day-btns{display:flex;gap:4px;min-width:max-content}
+.day-btn{width:38px;height:38px;border:2px solid #e2e8f0;background:#f8fafc;color:#64748b;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;transition:all .15s}
+.day-btn:hover{border-color:#3b82f6;color:#1d4ed8;background:#eff6ff}
+.day-btn.active{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+.day-btn.has-data{background:#f0fdf4;color:#15803d;border-color:#86efac}
+.day-btn.active.has-data{background:#15803d;border-color:#15803d;color:#fff}
+.content{max-width:1200px;margin:0 auto;padding:16px}
+.sec-head{color:#fff;padding:10px 16px;border-radius:8px 8px 0 0;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.sec-card{background:#fff;border-radius:0 0 10px 10px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);overflow:hidden}
+.c-blue{background:#1e3a8a}.c-green{background:#14532d}.c-red{background:#7f1d1d}
+.c-orange{background:#78350f}.c-purple{background:#4c1d95}.c-teal{background:#134e4a}
+.c-indigo{background:#312e81}.c-rose{background:#881337}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b;padding:9px 14px;margin:8px 14px 4px;font-size:12px;color:#92400e;font-weight:600;border-radius:4px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f1f5f9;color:#374151;padding:9px 10px;font-weight:700;font-size:11px;text-align:center;border-bottom:2px solid #cbd5e1;border-right:1px solid #e2e8f0;white-space:nowrap}
+th:last-child{border-right:none}
+td{padding:6px 8px;border-bottom:1px solid #f1f5f9;border-right:1px solid #f1f5f9;font-size:13px;background:#fff}
+td:last-child{border-right:none}
+td.lbl{color:#374151;font-weight:500;background:#fafafa;white-space:nowrap}
+td.tot{color:#15803d;background:#f0fdf4;font-weight:700;text-align:right}
+td.right{text-align:right}
+td.bold{font-weight:700}
+tr.trow td{background:#f8fafc;font-weight:700;border-top:2px solid #cbd5e1}
+tr.trow td.tot{background:#f0fdf4}
+tr:not(.trow):hover td{background:#f8fafc}
+.ic{padding:3px 5px}
+.ic.auto{background:#fffbeb}
+.auto-v{color:#b45309;text-align:right;padding:6px 8px;font-size:13px;font-weight:700}
+input[type=number],input[type=text]{width:100%;padding:6px 8px;border:2px solid #e2e8f0;background:#fff;color:#1e293b;border-radius:6px;font-size:13px;outline:none;font-family:inherit}
+input[type=number]{text-align:right}
+input[type=number]:focus,input[type=text]:focus{border-color:#3b82f6;background:#eff6ff}
+select{width:100%;padding:6px 8px;border:2px solid #e2e8f0;background:#fff;color:#1e293b;border-radius:6px;font-size:12px;outline:none;cursor:pointer}
+select:focus{border-color:#3b82f6}
+.dyn-table{width:100%;border-collapse:collapse;font-size:13px}
+.dyn-table th{background:#f1f5f9;color:#374151;padding:8px 10px;font-weight:700;font-size:11px;border-bottom:2px solid #cbd5e1;text-align:center}
+.dyn-table td{padding:5px 6px;border-bottom:1px solid #f1f5f9;background:#fff;vertical-align:middle}
+.dyn-table tr:hover td{background:#f8fafc}
+.btn-add{display:flex;align-items:center;gap:6px;background:#eff6ff;color:#1d4ed8;border:2px dashed #93c5fd;padding:8px 16px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:700;margin:10px 14px;transition:all .15s;width:calc(100% - 28px)}
+.btn-add:hover{background:#dbeafe;border-color:#3b82f6}
+.btn-del{background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:16px;line-height:1;flex-shrink:0}
+.btn-del:hover{background:#fecaca}
+.dyn-footer{display:flex;justify-content:flex-end;padding:10px 14px;background:#f8fafc;border-top:2px solid #e2e8f0}
+.dyn-total{font-weight:800;font-size:14px;color:#15803d}
+.no-rows{text-align:center;color:#94a3b8;padding:20px;font-size:13px;font-style:italic}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:640px){.two-col{grid-template-columns:1fr}}
+.summary{background:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.sum-item{text-align:center;padding:12px 8px;border-radius:8px}
+.sum-lbl{font-size:9px;letter-spacing:1px;margin-bottom:5px;font-weight:700;color:#64748b}
+.sum-val{font-weight:800;font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.nav-btn{background:#1d4ed8;color:#fff;border:none;padding:11px 24px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700}
+.nav-btn:hover{background:#1e40af}
+.nav-btn:disabled{background:#e2e8f0;color:#94a3b8;cursor:default}
+.nav-day{color:#374151;font-size:14px;font-weight:700}
+.rn{color:#94a3b8;font-size:11px;text-align:center;width:28px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <div class="header-sub">FEVRAL 2026</div>
+    <div class="header-title">📊 KUNLIK KASSA NAZORATI</div>
+  </div>
+  <div class="hdr-right">
+    <div class="saved" id="savedBadge">✅ Saqlandi</div>
+    <button class="btn-clear" onclick="clearAll()">🗑 Tozalash</button>
+  </div>
+</div>
+<div class="day-bar">
+  <div class="day-bar-lbl">FEVRAL KUNLARI — 2026</div>
+  <div class="day-btns" id="dayBtns"></div>
+</div>
+<div class="content" id="content"></div>
+<script>
+const SK='kassa-fevral-2026-v3';
+const FILIALLAR=['GRILLHOUSE','OYDIN','KADISHEVA','XUROZ','QUYLIQ GRILL','ALLEY KAFE','QUYLIQ OSHXONA','62SOTOK','BOSHQA'];
+const SEYFLAR=['GRILL seyf','ALLEY seyf','OSHXONA seyf','62 sotok seyf','Boshqa seyf'];
+const SAFE_KEYS=['grill','alley','oshxona','sotok62','boshqa'];
+const SAFE_LBL=['GRILL seyf','ALLEY seyf','OSHXONA seyf','62 sotok','Boshqa'];
+const REV_KEYS=['grillhouse','oydin','kadisheva','xuroz','quyliqGrill','alleyKafe','quyliqOshxona','boshqa'];
+const REV_LBL=['GRILLHOUSE','OYDIN','KADISHEVA','XUROZ','QUYLIQ GRILL','ALLEY KAFE','QUYLIQ OSHXONA','Boshqa'];
+let curDay=1,data={};
+function load(){try{data=JSON.parse(localStorage.getItem(SK)||'{}')}catch{data={}}}
+function save(){
+  try{localStorage.setItem(SK,JSON.stringify(data));
+    const b=document.getElementById('savedBadge');b.style.display='block';
+    setTimeout(()=>b.style.display='none',1500);}catch{}
+}
+function clearAll(){if(confirm("Barcha ma'lumotlarni o'chirmoqchimisiz?")){localStorage.removeItem(SK);data={};renderAll()}}
+const n=v=>parseFloat(v)||0;
+const fmt=v=>v?Number(v).toLocaleString('uz-UZ'):'—';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function selOpts(arr,val){return arr.map(a=>`<option value="${a}"${a===val?' selected':''}>${a}</option>`).join('')}
+function getDay(d){
+  if(!data[d])data[d]={
+    ob:SAFE_KEYS.reduce((a,k)=>({...a,[k]:{naqd:'',click:'',bank:''}}),{}),
+    cb:SAFE_KEYS.reduce((a,k)=>({...a,[k]:{naqd:'',click:'',bank:''}}),{}),
+    rev:REV_KEYS.reduce((a,k)=>({...a,[k]:{naqd:'',click:'',terminal:''}}),{}),
+    kassaRasxod:[],seyfRasxod:[],tovarPrixod:[],bankKirim:[],perecheleniya:[]
+  };
+  return data[d];
+}
+function getOb(d){return d===1?getDay(1).ob:getDay(d-1).cb}
+function addRow(day,list,obj){getDay(day)[list].push({id:uid(),...obj});save();renderContent()}
+function delRow(day,list,id){const dd=getDay(day);dd[list]=dd[list].filter(r=>r.id!==id);save();renderContent()}
+function setField(day,list,id,field,val){
+  const dd=getDay(day);const row=dd[list].find(r=>r.id===id);
+  if(row){row[field]=val;save();refreshSummary()}
+}
+function setBalance(day,section,key,sub,val){getDay(day)[section][key][sub]=val;save();refreshSummary()}
+function setRev(day,key,sub,val){getDay(day).rev[key][sub]=val;save();refreshSummary()}
+function n2(v){const x=n(v);return x>0?fmt(x):'—'}
+function balanceTbl(day,section,isAuto){
+  const ob=isAuto?getOb(day):getDay(day)[section];
+  let rows='';
+  SAFE_KEYS.forEach((k,i)=>{
+    const r=ob[k]||{};const tot=n(r.naqd)+n(r.click)+n(r.bank);
+    if(isAuto){
+      rows+=`<tr><td class="lbl">${SAFE_LBL[i]}</td>
+        <td class="ic auto"><div class="auto-v">${fmt(r.naqd)}</div></td>
+        <td class="ic auto"><div class="auto-v">${fmt(r.click)}</div></td>
+        <td class="ic auto"><div class="auto-v">${fmt(r.bank)}</div></td>
+        <td class="tot">${n2(tot)}</td></tr>`;
+    }else{
+      rows+=`<tr><td class="lbl">${SAFE_LBL[i]}</td>
+        <td class="ic"><input type="number" value="${r.naqd||''}" oninput="setBalance(${day},'${section}','${k}','naqd',this.value)"/></td>
+        <td class="ic"><input type="number" value="${r.click||''}" oninput="setBalance(${day},'${section}','${k}','click',this.value)"/></td>
+        <td class="ic"><input type="number" value="${r.bank||''}" oninput="setBalance(${day},'${section}','${k}','bank',this.value)"/></td>
+        <td class="tot">${n2(tot)}</td></tr>`;
+    }
+  });
+  const tn=SAFE_KEYS.reduce((s,k)=>s+n((ob[k]||{}).naqd),0);
+  const tc=SAFE_KEYS.reduce((s,k)=>s+n((ob[k]||{}).click),0);
+  const tb=SAFE_KEYS.reduce((s,k)=>s+n((ob[k]||{}).bank),0);
+  return`<div class="tbl-wrap"><table>
+    <tr><th>Filial / Seyf</th><th>Naqd (so'm)</th><th>Click (so'm)</th><th>Bank/Terminal (so'm)</th><th>JAMI (so'm)</th></tr>
+    ${rows}
+    <tr class="trow"><td class="lbl bold">JAMI</td>
+      <td class="tot">${fmt(tn)}</td><td class="tot">${fmt(tc)}</td><td class="tot">${fmt(tb)}</td>
+      <td class="tot">${fmt(tn+tc+tb)}</td></tr>
+  </table></div>`;
+}
+function revTbl(day){
+  const rev=getDay(day).rev;let rows='';
+  REV_KEYS.forEach((k,i)=>{
+    const r=rev[k]||{};const tot=n(r.naqd)+n(r.click)+n(r.terminal);
+    rows+=`<tr><td class="lbl">${REV_LBL[i]}</td>
+      <td class="ic"><input type="number" value="${r.naqd||''}" oninput="setRev(${day},'${k}','naqd',this.value)"/></td>
+      <td class="ic"><input type="number" value="${r.click||''}" oninput="setRev(${day},'${k}','click',this.value)"/></td>
+      <td class="ic"><input type="number" value="${r.terminal||''}" oninput="setRev(${day},'${k}','terminal',this.value)"/></td>
+      <td class="tot">${n2(tot)}</td></tr>`;
+  });
+  const tn=REV_KEYS.reduce((s,k)=>s+n((rev[k]||{}).naqd),0);
+  const tc=REV_KEYS.reduce((s,k)=>s+n((rev[k]||{}).click),0);
+  const tt=REV_KEYS.reduce((s,k)=>s+n((rev[k]||{}).terminal),0);
+  return`<div class="tbl-wrap"><table>
+    <tr><th>Filial</th><th>Naqd (so'm)</th><th>Click (so'm)</th><th>Terminal (so'm)</th><th>JAMI (so'm)</th></tr>
+    ${rows}
+    <tr class="trow"><td class="lbl bold">JAMI TUSHUM</td>
+      <td class="tot">${fmt(tn)}</td><td class="tot">${fmt(tc)}</td><td class="tot">${fmt(tt)}</td>
+      <td class="tot">${fmt(tn+tc+tt)}</td></tr>
+  </table></div>`;
+}
+function dynTbl(day,list,cols,emptyObj,btnLabel,totalLabel){
+  const rows=getDay(day)[list];let html='';
+  rows.forEach((r,i)=>{
+    let cells='';
+    cols.forEach(c=>{
+      if(c.type==='text'){
+        cells+=`<td class="ic" style="min-width:${c.w||160}px"><input type="text" value="${r[c.field]||''}" placeholder="${c.ph||''}" oninput="setField(${day},'${list}','${r.id}','${c.field}',this.value)"/></td>`;
+      }else if(c.type==='num'){
+        cells+=`<td class="ic" style="min-width:110px"><input type="number" value="${r[c.field]||''}" placeholder="Summa" oninput="setField(${day},'${list}','${r.id}','${c.field}',this.value)"/></td>`;
+      }else if(c.type==='sel-filial'){
+        cells+=`<td class="ic" style="min-width:140px"><select onchange="setField(${day},'${list}','${r.id}','${c.field}',this.value)">${selOpts(['—',...FILIALLAR],r[c.field]||'—')}</select></td>`;
+      }else if(c.type==='sel-seyf'){
+        cells+=`<td class="ic" style="min-width:140px"><select onchange="setField(${day},'${list}','${r.id}','${c.field}',this.value)">${selOpts(SEYFLAR,r[c.field]||SEYFLAR[0])}</select></td>`;
+      }
+    });
+    html+=`<tr><td class="rn">${i+1}</td>${cells}<td style="width:36px;text-align:center"><button class="btn-del" onclick="delRow(${day},'${list}','${r.id}')">×</button></td></tr>`;
+  });
+  const thCells=cols.map(c=>`<th>${c.label}</th>`).join('');
+  const tot=rows.reduce((s,r)=>s+n(r.summa),0);
+  return`<div class="tbl-wrap"><table class="dyn-table">
+    <tr><th style="width:30px">#</th>${thCells}<th style="width:36px"></th></tr>
+    ${rows.length?html:`<tr><td colspan="${cols.length+2}" class="no-rows">Hali yozuv kiritilmagan — qo'shish uchun tugmani bosing</td></tr>`}
+  </table></div>
+  <button class="btn-add" onclick='addRow(${day},"${list}",${JSON.stringify(emptyObj)})'>+ ${btnLabel}</button>
+  <div class="dyn-footer"><span class="dyn-total">${totalLabel}: ${fmt(tot)} so'm</span></div>`;
+}
+function calcSum(day){
+  const ob=getOb(day),dd=getDay(day);
+  const obT=SAFE_KEYS.reduce((s,k)=>s+n((ob[k]||{}).naqd)+n((ob[k]||{}).click)+n((ob[k]||{}).bank),0);
+  const revT=REV_KEYS.reduce((s,k)=>s+n((dd.rev[k]||{}).naqd)+n((dd.rev[k]||{}).click)+n((dd.rev[k]||{}).terminal),0);
+  const krT=dd.kassaRasxod.reduce((s,r)=>s+n(r.summa),0);
+  const srT=dd.seyfRasxod.reduce((s,r)=>s+n(r.summa),0);
+  const tpT=dd.tovarPrixod.reduce((s,r)=>s+n(r.summa),0);
+  const bkT=dd.bankKirim.reduce((s,r)=>s+n(r.summa),0);
+  const prT=dd.perecheleniya.reduce((s,r)=>s+n(r.summa),0);
+  const cbT=SAFE_KEYS.reduce((s,k)=>s+n((dd.cb[k]||{}).naqd)+n((dd.cb[k]||{}).click)+n((dd.cb[k]||{}).bank),0);
+  return{obT,revT,krT,srT,tpT,bkT,prT,cbT};
+}
+function sumHtml(s){
+  const items=[
+    {l:'Kun boshi qoldiq',v:s.obT,c:'#1d4ed8',bg:'#eff6ff'},
+    {l:'Jami tushum',v:s.revT,c:'#15803d',bg:'#f0fdf4'},
+    {l:'Bank kirim',v:s.bkT,c:'#0f766e',bg:'#f0fdfa'},
+    {l:'Kassa rasxod',v:s.krT,c:'#b91c1c',bg:'#fef2f2'},
+    {l:'Seyf rasxod',v:s.srT,c:'#b45309',bg:'#fffbeb'},
+    {l:'Perecheleniya',v:s.prT,c:'#7c3aed',bg:'#faf5ff'},
+    {l:'Tovar prixod',v:s.tpT,c:'#0369a1',bg:'#f0f9ff'},
+    {l:'Kun oxiri qoldiq',v:s.cbT,c:'#166534',bg:'#dcfce7'},
+  ];
+  return items.map(x=>`<div class="sum-item" style="background:${x.bg}">
+    <div class="sum-lbl">${x.l.toUpperCase()}</div>
+    <div class="sum-val" style="color:${x.c}">${x.v?fmt(x.v):'—'}</div>
+  </div>`).join('');
+}
+function refreshSummary(){const bar=document.getElementById('summaryBar');if(bar)bar.innerHTML=sumHtml(calcSum(curDay))}
+function renderDayBtns(){
+  let h='';
+  for(let d=1;d<=28;d++){
+    const dd=data[d];
+    const hasData=dd&&REV_KEYS.some(k=>(dd.rev||{})[k]&&((dd.rev[k].naqd)||(dd.rev[k].terminal)));
+    let cls='day-btn'+(d===curDay?' active':'')+(hasData?' has-data':'');
+    h+=`<button class="${cls}" onclick="goDay(${d})">${d}</button>`;
+  }
+  document.getElementById('dayBtns').innerHTML=h;
+}
+function renderContent(){
+  const day=curDay,isAuto=day>1;
+  const warn=isAuto?`<div class="warn">⚠️ Bu maydonlar o'tgan kunning kun oxiri qoldig'idan avtomatik to'ldiriladi</div>`:'';
+  const s=calcSum(day);
+  // Kassa rasxod cols
+  const krCols=[
+    {type:'text',field:'nomi',label:'Rasxod nomi',ph:'Elektr, Ish haqi, Ijara...',w:200},
+    {type:'sel-filial',field:'filial',label:'Filial'},
+    {type:'num',field:'summa',label:'Summa (so\'m)'}
+  ];
+  // Seyf rasxod cols
+  const srCols=[
+    {type:'sel-seyf',field:'seyf',label:'Seyf'},
+    {type:'text',field:'nomi',label:'Rasxod maqsadi',ph:'Ish haqi, Ta\'minat, Zakupka...',w:200},
+    {type:'num',field:'summa',label:'Summa (so\'m)'}
+  ];
+  // Tovar prixod cols
+  const tpCols=[
+    {type:'sel-filial',field:'filial',label:'Filial'},
+    {type:'text',field:'nomi',label:'Tovar / Ta\'minotchi',ph:'Go\'sht - Bahor Ferma, Non...',w:200},
+    {type:'num',field:'summa',label:'Summa (so\'m)'}
+  ];
+  // Bank kirim cols
+  const bkCols=[
+    {type:'sel-filial',field:'filial',label:'Filial'},
+    {type:'text',field:'nomi',label:'Izoh / Manbaa',ph:'Tushum, O\'tkazma...',w:180},
+    {type:'num',field:'summa',label:'Summa (so\'m)'}
+  ];
+  // Perecheleniya cols
+  const prCols=[
+    {type:'text',field:'nomi',label:'To\'lov nomi',ph:'Ijara, Soliq, Shartnoma...',w:200},
+    {type:'sel-filial',field:'filial',label:'Filial'},
+    {type:'num',field:'summa',label:'Summa (so\'m)'}
+  ];
+
+  document.getElementById('content').innerHTML=`
+    <div class="sec-head c-blue">📋 1. KUN BOSHI QOLDIQ</div>
+    <div class="sec-card">${warn}${balanceTbl(day,'ob',isAuto)}</div>
+
+    <div class="sec-head c-green">💰 2. TUSHUM (Savdo)</div>
+    <div class="sec-card">${revTbl(day)}</div>
+
+    <div class="sec-head c-red">💸 3. KASSA RASXODLARI &nbsp;<small style="opacity:.7;font-size:11px">(har bir rasxodni nomi bilan kiritish)</small></div>
+    <div class="sec-card">${dynTbl(day,'kassaRasxod',krCols,{nomi:'',filial:'—',summa:''},"Rasxod qo'shish","JAMI KASSA RASXOD")}</div>
+
+    <div class="sec-head c-orange">🏦 4. SEYF RASXODLARI &nbsp;<small style="opacity:.7;font-size:11px">(qaysi seyfdan, maqsad)</small></div>
+    <div class="sec-card">${dynTbl(day,'seyfRasxod',srCols,{seyf:'GRILL seyf',nomi:'',summa:''},"Seyf rasxodi qo'shish","JAMI SEYF RASXOD")}</div>
+
+    <div class="two-col">
+      <div>
+        <div class="sec-head c-teal">🏧 5. BANK KIRIM (to'liq)</div>
+        <div class="sec-card">${dynTbl(day,'bankKirim',bkCols,{filial:'—',nomi:'',summa:''},"Bank kirim qo'shish","JAMI BANK KIRIM")}</div>
+      </div>
+      <div>
+        <div class="sec-head c-purple">🔄 6. PERECHELENIYA CHIQIM</div>
+        <div class="sec-card">${dynTbl(day,'perecheleniya',prCols,{nomi:'',filial:'—',summa:''},"Perecheleniya qo'shish","JAMI PERECHELENIYA")}</div>
+      </div>
+    </div>
+
+    <div class="sec-head c-indigo">📦 7. TOVAR PRIXODI</div>
+    <div class="sec-card">${dynTbl(day,'tovarPrixod',tpCols,{filial:'—',nomi:'',summa:''},"Tovar kirimi qo'shish","JAMI TOVAR PRIXOD")}</div>
+
+    <div class="sec-head c-rose">🔒 8. KUN OXIRI QOLDIQ — TEGILMASIN!!!</div>
+    <div class="sec-card">${balanceTbl(day,'cb',false)}</div>
+
+    <div class="summary" id="summaryBar">${sumHtml(s)}</div>
+
+    <div class="nav">
+      <button class="nav-btn" onclick="goDay(${day-1})" ${day===1?'disabled':''}>← Oldingi kun</button>
+      <div class="nav-day">📅 FEVRAL ${day}, 2026</div>
+      <button class="nav-btn" onclick="goDay(${day+1})" ${day===28?'disabled':''}>Keyingi kun →</button>
+    </div>`;
+}
+function renderAll(){renderDayBtns();renderContent()}
+function goDay(d){if(d<1||d>28)return;curDay=d;renderAll()}
+load();renderAll();
+</script>
+</body>
+</html>
